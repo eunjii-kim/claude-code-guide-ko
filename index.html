@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>클로드 코드 입문 가이드</title>
-<meta name="claude:search" content="Claude Code를 처음 쓰는 사람을 위한 한국어 입문 가이드. 설치, 기본 명령어, 권한 모드, 메모리(CLAUDE.md), 스킬, 서브에이전트, MCP, 훅, README 관리 규칙, AI 기본 용어, 프롬프트 작성법을 섹션별로 설명하고 모드 체험기, 움직이는 GIF 예시와 복사용 예제를 제공한다. 초록과 분홍 색면의 한 페이지 튜토리얼, 치트시트.">
+<meta name="claude:search" content="Claude Code를 처음 쓰는 사람을 위한 한국어 입문 가이드. 설치, 기본 명령어, 권한 모드, 메모리(CLAUDE.md), 스킬, 서브에이전트, MCP, 훅, README 관리 규칙, AI 기본 용어, 프롬프트 작성법을 섹션별로 설명하고 모드 체험기, 움직이는 영상 예시와 복사용 예제를 제공한다. 초록과 분홍 색면의 한 페이지 튜토리얼, 치트시트.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Schibsted+Grotesk:wght@500;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b1510,#e9f5ee);--soft:light-dark(#4b5a52,#a9bfb3);--line:light-dark(#d5ded9,#21402f);--pink:light-dark(#ffd6e0,#47202c);--code:light-dark(#f1f5f3,#0b2418);--key:light-dark(#00764b,#35d69a);--em:#00a86b}
@@ -31,7 +31,7 @@ table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}th,td{t
 @media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){pre{white-space:pre-wrap}.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ': ';color:var(--soft);font-size:14px}.pink .stack tr{border-color:light-dark(#e9a9ba,#74394a)}.pink .stack td::before{color:inherit!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:center;margin:20px 0}figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:12px}figcaption{font-size:14px;margin-top:8px}@media(max-width:720px){.demo{grid-template-columns:minmax(0,1fr)}}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:center;margin:20px 0}figure{margin:0}figure img,figure video{display:block;width:100%;height:auto;border-radius:12px}.vc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vc button{flex:1 1 130px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;padding:0 12px;white-space:nowrap}figcaption{font-size:14px;margin-top:8px}@media(max-width:720px){.demo{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -157,7 +157,7 @@ claude</code></pre></div>
 <section class="band" id="prompt" style="border-top:1px solid var(--line)"><div class="in">
 <h2>좋은 프롬프트: 문제, 위치, 완료 기준</h2>
 <div class="demo">
-<figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="images/prompt-still.png"><img src="images/prompt.gif" width="800" height="800" loading="lazy" alt="문의 폼 고쳐줘라고만 하면 클로드가 짐작으로 버튼 색을 바꾼다. 문제, 파일, 확인 방법을 함께 말하면 빈 이메일 전송을 막고 확인까지 한다."></picture><figcaption>같은 문제를 두 가지로 부탁했을 때 (약 25초, 재구성 화면)</figcaption></figure>
+<figure><video src="images/prompt.mp4" poster="images/prompt-still.png" width="800" height="800" muted loop playsinline preload="metadata" aria-label="문의 폼 고쳐줘라고만 하면 클로드가 짐작으로 버튼 색을 바꾼다. 문제, 파일, 확인 방법을 함께 말하면 빈 이메일 전송을 막고 확인까지 한다."><img src="images/prompt.gif" width="800" height="800" alt="문의 폼 고쳐줘라고만 하면 클로드가 짐작으로 버튼 색을 바꾼다. 문제, 파일, 확인 방법을 함께 말하면 빈 이메일 전송을 막고 확인까지 한다."></video><figcaption>같은 문제를 두 가지로 부탁했을 때 (약 25초, 재구성 화면)</figcaption></figure>
 <div><p>클로드는 화면을 함께 보고 있지 않습니다. 세 가지를 알려주면 짐작할 일이 줄어듭니다.</p>
 <ul><li><b>문제:</b> 지금 어떤 일이 일어나는지</li><li><b>위치:</b> 어느 파일이나 화면인지. 모르면 “찾아줘”라고 해도 됩니다.</li><li><b>완료 기준:</b> 어떻게 되면 끝인지, 무엇으로 확인할지</li></ul></div>
 </div>
@@ -201,7 +201,7 @@ claude</code></pre></div>
 
 <h3>플랜 모드로 큰 작업 시작하기</h3>
 <div class="demo">
-<figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="images/plan-still.png"><img src="images/plan.gif" width="800" height="800" loading="lazy" alt="플랜 모드를 켜고, 자기소개 페이지를 부탁하고, 계획을 읽고, 문의 폼을 이메일 링크로 바꿔 달라고 한 뒤 승인해 페이지를 완성하는 여섯 단계."></picture><figcaption>수동 모드에서 시작해 플랜 모드로 페이지 만들기 (약 33초, 재구성 화면)</figcaption></figure>
+<figure><video src="images/plan.mp4" poster="images/plan-still.png" width="800" height="800" muted loop playsinline preload="metadata" aria-label="플랜 모드를 켜고, 자기소개 페이지를 부탁하고, 계획을 읽고, 문의 폼을 이메일 링크로 바꿔 달라고 한 뒤 승인해 페이지를 완성하는 여섯 단계."><img src="images/plan.gif" width="800" height="800" alt="플랜 모드를 켜고, 자기소개 페이지를 부탁하고, 계획을 읽고, 문의 폼을 이메일 링크로 바꿔 달라고 한 뒤 승인해 페이지를 완성하는 여섯 단계."></video><figcaption>수동 모드에서 시작해 플랜 모드로 페이지 만들기 (약 33초, 재구성 화면)</figcaption></figure>
 <ol>
 <li><kbd>Shift+Tab</kbd>으로 <code>plan mode on</code>을 켜거나, 부탁 앞에 <code>/plan</code>을 붙입니다.</li>
 <li>클로드가 파일을 살펴보고 계획을 씁니다.</li>
@@ -361,7 +361,7 @@ disable-model-invocation: true
 <h2>컨텍스트: 무엇이 쌓이고 언제 비울까</h2>
 <p>컨텍스트는 클로드가 지금 펼쳐놓고 보는 <b>책상</b>입니다. 책상 위에 있는 것만 참고할 수 있고, 크기에는 한도가 있습니다. 모델과 요금제에 따라 20만 또는 100만 토큰 정도입니다.</p>
 <div class="demo">
-<figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="images/context-still.png"><img src="images/context.gif" width="800" height="800" loading="lazy" alt="클로드를 켜면 기본 지시문, 메모리, 스킬 설명, CLAUDE.md로 7,850토큰이 먼저 쌓인다. 부탁, 읽은 파일, 수정과 답변, 이어진 대화가 더해져 22,225토큰이 되고, compact로 요약하면 10,195토큰, clear로 새 대화를 열면 7,850토큰이 된다."></picture><figcaption>컨텍스트가 쌓이고 줄어드는 과정 (46초). <a href="https://code.claude.com/docs/en/context-window">공식 문서의 예시 수치</a>를 묶어 그렸고, 상자 높이는 실제 한도가 아닙니다.</figcaption></figure>
+<figure><video src="images/context.mp4" poster="images/context-still.png" width="800" height="800" muted loop playsinline preload="metadata" aria-label="클로드를 켜면 기본 지시문, 메모리, 스킬 설명, CLAUDE.md로 7,850토큰이 먼저 쌓인다. 부탁, 읽은 파일, 수정과 답변, 이어진 대화가 더해져 22,225토큰이 되고, compact로 요약하면 10,195토큰, clear로 새 대화를 열면 7,850토큰이 된다."><img src="images/context.gif" width="800" height="800" alt="클로드를 켜면 기본 지시문, 메모리, 스킬 설명, CLAUDE.md로 7,850토큰이 먼저 쌓인다. 부탁, 읽은 파일, 수정과 답변, 이어진 대화가 더해져 22,225토큰이 되고, compact로 요약하면 10,195토큰, clear로 새 대화를 열면 7,850토큰이 된다."></video><figcaption>컨텍스트가 쌓이고 줄어드는 과정 (46초). <a href="https://code.claude.com/docs/en/context-window">공식 문서의 예시 수치</a>를 묶어 그렸고, 상자 높이는 실제 한도가 아닙니다.</figcaption></figure>
 <div>
 <p>이것만 기억하세요.</p>
 <ul>
@@ -611,6 +611,17 @@ const mark=()=>{let k=-1;secs.forEach((x,j)=>{if(x.getBoundingClientRect().top<=
 if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=secs.length-1;
 if(k===now)return;now=k;links.forEach((a,j)=>j===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 bar.scrollLeft=k<0?0:links[k].offsetLeft-bar.offsetLeft-bar.clientWidth/2+links[k].offsetWidth/2};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('figure video').forEach(v=>{v.muted=true;
+const d=document.createElement('div'),a=document.createElement('button'),p=document.createElement('button');d.className='vc';a.type=p.type='button';
+a.textContent='처음부터 다시 보기';let hold=calm;
+const label=()=>p.textContent=v.paused?'재생':'일시정지';
+const go=()=>v.play().catch(label);
+a.onclick=()=>{hold=false;v.currentTime=0;go()};
+p.onclick=()=>{if(v.paused){hold=false;go()}else{hold=true;v.pause()}};
+v.addEventListener('play',label);v.addEventListener('pause',label);label();
+d.append(a,p);v.after(d);
+const see=new IntersectionObserver(e=>{e[e.length-1].isIntersecting?hold||go():v.pause()},{threshold:.35});see.observe(v)});
 const toc=$('toc'),tb=$('tocb'),subs=[];
 const link=(h,t)=>{const a=document.createElement('a');a.href=h;a.textContent=t;return a};
 const top=document.createElement('ul'),up=document.createElement('li'),ur=document.createElement('div');ur.className='r';ur.append(link('#top','맨 위로'));up.append(ur);top.append(up);
