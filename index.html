@@ -13,7 +13,7 @@
 html{scroll-padding-top:54px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 'Schibsted Grotesk','Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 .band{padding:clamp(40px,5vw,72px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
-h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}h2{font-size:clamp(28px,4vw,38px);font-weight:800}h3{font-size:20px;font-weight:700;margin:36px 0 8px}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}h2{font-size:clamp(28px,4vw,38px);font-weight:800}h3{font-size:20px;font-weight:700;margin:36px 0 8px;scroll-margin-top:16px}
 p{max-width:68ch;margin:10px 0}ul,ol{padding-left:22px;max-width:70ch}li{margin:6px 0}a{color:var(--key)}
 code,pre,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans KR',monospace;font-size:.9em}
 code{background:var(--code);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
@@ -52,7 +52,7 @@ nav{background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,1
 nav div{max-width:1080px;margin:auto;display:flex;gap:22px;overflow-x:auto}nav a{flex:none;padding:12px 0;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
 nav{position:sticky;top:0;z-index:5}nav div{scrollbar-width:none}nav div::-webkit-scrollbar{display:none}nav a{border-bottom:4px solid transparent}nav a[aria-current]{border-color:var(--em);color:var(--key)}
 </style>
-<header class="band"><div class="in hero">
+<header class="band" id="top"><div class="in hero">
 <div>
 <h1>클로드 코드, 처음부터 차근차근</h1>
 <p>클로드 코드는 내 컴퓨터의 프로젝트 폴더에서 파일을 읽고, 고치고, 명령을 실행해 주는 AI 작업 도구입니다. 한국어로 부탁하면 됩니다.</p>
@@ -534,6 +534,22 @@ tools: Read, Glob, Grep
 <p>2026년 12월 23일 기준. 비공식 학습 자료이며, 기능은 업데이트로 바뀔 수 있습니다.</p>
 </div></footer>
 
+<style>
+#toc{position:fixed;z-index:6;right:16px;bottom:84px;width:min(300px,calc(100vw - 32px));max-height:min(65vh,560px);overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;box-shadow:0 8px 28px #0004;display:none}
+#toc.open{display:block}
+#toc ul{list-style:none;margin:0;padding:0}#toc li{margin:0}
+#toc .r{display:flex;align-items:center}#toc a{flex:1;color:inherit;text-decoration:none;padding:9px 6px;font-size:15px;font-weight:700;line-height:1.35}
+#toc .r button{border:0;background:none;color:var(--soft);width:44px;min-height:40px;font-size:18px;padding:0}
+#toc li ul{display:none;margin:0 0 8px 6px;border-left:1px solid var(--line)}#toc li.x>ul{display:block}
+#toc li li a{display:block;font-weight:400;font-size:14px;padding:7px 10px}
+#toc a:hover{text-decoration:underline}#toc a[aria-current]{color:var(--key);font-weight:800}
+#tocb{position:fixed;z-index:6;right:16px;bottom:20px;min-height:52px;padding:0 22px;border:2px solid #04140d;border-radius:26px;background:#ffd6e0;color:#04140d;font-weight:800;box-shadow:0 4px 14px #0004}
+footer{padding-bottom:100px!important}
+@media(min-width:1180px){#toc{display:block;top:70px;bottom:auto;right:20px;width:236px;max-height:calc(100vh - 90px);box-shadow:none}#tocb{display:none}.band,body>nav{padding-right:284px!important}footer{padding-bottom:60px!important}}
+@media print{#toc,#tocb{display:none!important}}
+</style>
+<aside id="toc" aria-label="세부 목차"></aside>
+<button id="tocb" type="button" aria-expanded="false" aria-controls="toc">목차</button>
 <script>
 {
 const acts=['파일 읽기','index.html 수정','images 폴더 만들기','npm 패키지 설치','GitHub에 강제 푸시'];
@@ -552,7 +568,27 @@ const mark=()=>{let k=-1;secs.forEach((x,j)=>{if(x.getBoundingClientRect().top<=
 if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=secs.length-1;
 if(k===now)return;now=k;links.forEach((a,j)=>j===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 bar.scrollLeft=k<0?0:links[k].offsetLeft-bar.offsetLeft-bar.clientWidth/2+links[k].offsetWidth/2};
-addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+const toc=$('toc'),tb=$('tocb'),subs=[];
+const link=(h,t)=>{const a=document.createElement('a');a.href=h;a.textContent=t;return a};
+const top=document.createElement('ul'),up=document.createElement('li'),ur=document.createElement('div');ur.className='r';ur.append(link('#top','맨 위로'));up.append(ur);top.append(up);
+const items=secs.map((x,j)=>{const li=document.createElement('li'),r=document.createElement('div'),b=document.createElement('button'),u=document.createElement('ul'),name=links[j].textContent;
+r.className='r';r.append(link('#'+x.id,name));
+x.querySelectorAll('h3').forEach((h,k)=>{h.id=x.id+'-'+(k+1);const l=document.createElement('li'),a=link('#'+h.id,h.textContent);l.append(a);u.append(l);subs.push([h,a])});
+const set=o=>{li.classList.toggle('x',o);b.textContent=o?'−':'+';b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',name+(o?' 접기':' 펼치기'))};
+if(u.children.length){b.type='button';b.onclick=()=>set(!li.classList.contains('x'));r.append(b)}
+set(false);li.append(r,u);top.append(li);return{set,a:r.firstChild}});
+toc.append(top);
+const show=o=>{toc.classList.toggle('open',o);tb.setAttribute('aria-expanded',o);tb.textContent=o?'닫기':'목차'};
+tb.onclick=()=>show(!toc.classList.contains('open'));
+toc.addEventListener('click',e=>{if(e.target.closest('a'))show(false)});
+document.addEventListener('click',e=>{if(!toc.contains(e.target)&&e.target!==tb)show(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&toc.classList.contains('open')){show(false);tb.focus()}});
+let was=-2,sub=null;
+const follow=()=>{if(now!==was){items.forEach((t,j)=>{t.set(j===now);j===now?t.a.setAttribute('aria-current','true'):t.a.removeAttribute('aria-current')});was=now}
+let c=null;for(const[h,a]of subs)if(h.getBoundingClientRect().top<=130&&now>=0&&secs[now].contains(h))c=a;
+if(c!==sub){sub&&sub.removeAttribute('aria-current');c&&c.setAttribute('aria-current','true');sub=c;
+const el=c||(now>=0?items[now].a:null);if(el){const e=el.getBoundingClientRect(),t=toc.getBoundingClientRect();if(e.top<t.top+8||e.bottom>t.bottom-8)toc.scrollTop+=e.top-t.top-t.height/3}}};
+follow();addEventListener('scroll',()=>{mark();follow()},{passive:true});addEventListener('resize',mark);mark();
 document.querySelectorAll('.stack').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);
 for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,k)=>{if(h[k]&&h.length>2)c.dataset.l=h[k]})});
 document.querySelectorAll('.cp').forEach(d=>{const bar=document.createElement('div'),s=document.createElement('span'),b=document.createElement('button');
