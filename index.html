@@ -358,14 +358,57 @@ disable-model-invocation: true
 </div></section>
 
 <section class="band" id="context"><div class="in">
-<h2>컨텍스트: 대화가 길어지면 정리하기</h2>
-<p>컨텍스트는 클로드가 한 번에 볼 수 있는 책상 같은 공간입니다. 대화, 읽은 파일, 명령 결과가 모두 올라갑니다. 관련 없는 것이 쌓이면 집중력이 떨어지고 사용량도 늘어납니다.</p>
-<table class="stack"><thead><tr><th>상황</th><th>할 일</th></tr></thead><tbody>
-<tr><td>새로운 주제를 시작한다</td><td><code>/clear</code>로 책상을 비웁니다.</td></tr>
-<tr><td>같은 작업인데 대화가 길다</td><td><code>/compact 디자인 결정은 남겨줘</code>처럼 요약합니다. 가득 차기 전에 자동 요약도 됩니다.</td></tr>
-<tr><td>무엇이 자리를 차지하는지 궁금하다</td><td><code>/context</code>로 확인합니다.</td></tr>
-<tr><td>짧게 딴 질문을 하고 싶다</td><td><code>/btw 이 용어 뜻이 뭐야?</code>는 대화에 남지 않습니다.</td></tr>
+<h2>컨텍스트: 무엇이 쌓이고 언제 비울까</h2>
+<p>컨텍스트는 클로드가 지금 펼쳐놓고 보는 <b>책상</b>입니다. 책상 위에 있는 것만 참고할 수 있고, 크기에는 한도가 있습니다. 모델과 요금제에 따라 20만 또는 100만 토큰 정도입니다.</p>
+<div class="demo">
+<figure><picture><source media="(prefers-reduced-motion:reduce)" srcset="images/context-still.png"><img src="images/context.gif" width="800" height="800" loading="lazy" alt="클로드를 켜면 기본 지시문, 메모리, 스킬 설명, CLAUDE.md로 7,850토큰이 먼저 쌓인다. 부탁, 읽은 파일, 수정과 답변, 이어진 대화가 더해져 22,225토큰이 되고, compact로 요약하면 10,195토큰, clear로 새 대화를 열면 7,850토큰이 된다."></picture><figcaption>컨텍스트가 쌓이고 줄어드는 과정 (46초). <a href="https://code.claude.com/docs/en/context-window">공식 문서의 예시 수치</a>를 묶어 그렸고, 상자 높이는 실제 한도가 아닙니다.</figcaption></figure>
+<div>
+<p>이것만 기억하세요.</p>
+<ul>
+<li><b>시작부터 비어 있지 않습니다.</b> 예시에서는 말을 걸기 전에 이미 7,850토큰입니다.</li>
+<li><b>내 말보다 파일이 큽니다.</b> 부탁은 45토큰, 읽은 파일과 규칙은 8,170토큰입니다.</li>
+<li><b>대화는 계속 더해집니다.</b> 새 답변을 만들 때 앞의 내용도 함께 봅니다. 그래서 대화가 길수록 사용량이 늘어납니다.</li>
+</ul>
+</div>
+</div>
+
+<h3>클로드를 켜자마자 쌓이는 것</h3>
+<table class="stack"><thead><tr><th>항목</th><th>무엇인가요</th><th>줄이는 방법</th></tr></thead><tbody>
+<tr><td>기본 지시문</td><td>클로드 코드가 일하는 방식을 정한 내용</td><td>직접 줄일 필요는 없습니다</td></tr>
+<tr><td>환경 정보</td><td>현재 폴더, 운영체제 같은 정보</td><td>직접 줄일 필요는 없습니다</td></tr>
+<tr><td>자동 메모리</td><td>클로드가 적어둔 메모의 목차</td><td><code>/memory</code>에서 오래된 메모 지우기</td></tr>
+<tr><td>CLAUDE.md</td><td>내가 쓴 규칙 전체. 개인용과 프로젝트용 모두</td><td>200줄 이하로 유지하기</td></tr>
+<tr><td>스킬 설명</td><td>스킬의 이름과 설명만. 본문은 쓸 때 들어옵니다</td><td>안 쓰는 스킬 정리하기</td></tr>
+<tr><td>MCP 도구 이름</td><td>연결한 서버의 도구 이름과 안내</td><td><code>/mcp</code>에서 안 쓰는 서버 끄기</td></tr>
 </tbody></table>
+
+<h3>대화할 때마다 더해지는 것</h3>
+<p>“로그인 버그 고쳐줘”라고 한 번만 말해도, 뒤에서는 이런 것들이 차례로 쌓입니다.</p>
+<ol>
+<li><b>내가 보낸 말.</b> 붙여넣은 긴 글과 이미지도 포함됩니다.</li>
+<li><b>클로드가 읽은 파일과 검색 결과.</b> 보통 가장 많이 차지합니다.</li>
+<li><b>수정 내용과 명령 실행 결과.</b> 테스트 기록이 길면 그만큼 늘어납니다.</li>
+<li><b>클로드의 답변.</b></li>
+<li><b>다음 부탁.</b> 위의 내용이 모두 남아 있는 상태에서 다시 1번부터 더해집니다.</li>
+</ol>
+
+<h3>가득 차면 어떻게 되나요</h3>
+<p>대화가 끊기지는 않습니다. 한도에 가까워지면 클로드 코드가 앞의 대화를 <b>자동으로 요약</b>합니다. 이때 세부 내용은 빠질 수 있습니다.</p>
+<table class="stack"><thead><tr><th>요약해도 유지되는 것</th><th>요약되면서 흐려질 수 있는 것</th></tr></thead><tbody>
+<tr><td style="font-weight:400">프로젝트 맨 위 폴더의 CLAUDE.md, 자동 메모리, 스킬 설명, 플랜 모드에서 쓴 계획</td><td>대화 중에 말한 조건, 읽었던 파일의 자세한 내용, 긴 명령 결과</td></tr>
+</tbody></table>
+<div class="note"><b>꼭 지켜야 할 내용은 대화에만 두지 마세요.</b> “이건 CLAUDE.md에 추가해줘”라고 하면 요약된 뒤에도 다시 불러옵니다.</div>
+
+<h3>상황별 정리 방법</h3>
+<table class="stack"><thead><tr><th>상황</th><th>할 일</th></tr></thead><tbody>
+<tr><td>새로운 주제를 시작한다</td><td><code>/clear</code>로 새 대화를 엽니다. 시작할 때 쌓이는 내용만 남습니다.</td></tr>
+<tr><td>같은 작업인데 대화가 길다</td><td><code>/compact 디자인 결정은 남겨줘</code>처럼 남길 내용을 말하며 요약합니다.</td></tr>
+<tr><td>파일을 많이 읽는 조사가 필요하다</td><td>“서브에이전트로 조사해줘”라고 합니다. 다른 책상에서 읽고 요약만 가져옵니다.</td></tr>
+<tr><td>짧게 딴 질문을 하고 싶다</td><td><code>/btw 이 용어 뜻이 뭐야?</code>는 대화에 남지 않습니다.</td></tr>
+<tr><td>무엇이 자리를 차지하는지 궁금하다</td><td><code>/context</code>로 봅니다. 파일별로 보려면 <code>/context all</code>입니다.</td></tr>
+</tbody></table>
+<p>직접 확인해 보세요. 클로드를 새로 켜고 바로 <code>/context</code>를 실행한 뒤, 파일 하나를 읽게 하고 다시 실행하면 차이가 보입니다.</p>
+
 <h3>더 깊이 생각하게 하기</h3>
 <p><code>/effort</code>로 생각의 깊이를 정합니다. <code>low</code>는 간단한 수정, <code>medium</code>은 일상 작업, <code>high</code>는 꼼꼼함이 필요한 버그 수정에 맞습니다. 더 높은 단계는 사용량도 늘어납니다. 이번 질문 하나만 깊게 다루고 싶다면 문장에 <code>ultrathink</code>를 넣으세요.</p>
 </div></section>
@@ -530,7 +573,7 @@ tools: Read, Glob, Grep
 <footer class="band" style="border-top:1px solid var(--line)"><div class="in">
 <h3 style="margin-top:0">참고 자료</h3>
 <p><a href="https://gymcoding.notion.site/Claude-Code-with-AI-24c6a10d310b8077b064eca98557a416">짐코딩, Claude Code 강의 with 커서AI</a>의 주제 구성을 참고하고, 세부 내용은 Claude Code 공식 문서로 확인해 새로 썼습니다.</p>
-<p>공식 문서: <a href="https://code.claude.com/docs/en/quickstart">빠른 시작</a>, <a href="https://code.claude.com/docs/en/permission-modes">권한 모드</a>, <a href="https://code.claude.com/docs/en/memory">메모리</a>, <a href="https://code.claude.com/docs/en/skills">스킬</a>, <a href="https://code.claude.com/docs/en/commands">명령어</a>, <a href="https://code.claude.com/docs/en/mcp-quickstart">MCP</a>, <a href="https://code.claude.com/docs/en/best-practices">모범 사례</a>, <a href="https://code.claude.com/docs/en/features-overview">확장 기능 비교</a></p>
+<p>공식 문서: <a href="https://code.claude.com/docs/en/quickstart">빠른 시작</a>, <a href="https://code.claude.com/docs/en/permission-modes">권한 모드</a>, <a href="https://code.claude.com/docs/en/memory">메모리</a>, <a href="https://code.claude.com/docs/en/skills">스킬</a>, <a href="https://code.claude.com/docs/en/commands">명령어</a>, <a href="https://code.claude.com/docs/en/context-window">컨텍스트</a>, <a href="https://code.claude.com/docs/en/mcp-quickstart">MCP</a>, <a href="https://code.claude.com/docs/en/best-practices">모범 사례</a>, <a href="https://code.claude.com/docs/en/features-overview">확장 기능 비교</a></p>
 <p>2026년 12월 23일 기준. 비공식 학습 자료이며, 기능은 업데이트로 바뀔 수 있습니다.</p>
 </div></footer>
 
