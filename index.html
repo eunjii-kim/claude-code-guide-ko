@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>클로드 코드 입문 가이드</title>
-<meta name="claude:search" content="Claude Code를 처음 쓰는 사람을 위한 한국어 입문 가이드. 설치, 기본 명령어, 권한 모드, 메모리(CLAUDE.md), 스킬, 서브에이전트, MCP, 훅, AI 기본 용어, 프롬프트 작성법을 섹션별로 설명하고 모드 체험기, 움직이는 GIF 예시와 복사용 예제를 제공한다. 초록과 분홍 색면의 한 페이지 튜토리얼, 치트시트.">
+<meta name="claude:search" content="Claude Code를 처음 쓰는 사람을 위한 한국어 입문 가이드. 설치, 기본 명령어, 권한 모드, 메모리(CLAUDE.md), 스킬, 서브에이전트, MCP, 훅, README 관리 규칙, AI 기본 용어, 프롬프트 작성법을 섹션별로 설명하고 모드 체험기, 움직이는 GIF 예시와 복사용 예제를 제공한다. 초록과 분홍 색면의 한 페이지 튜토리얼, 치트시트.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Schibsted+Grotesk:wght@500;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b1510,#e9f5ee);--soft:light-dark(#4b5a52,#a9bfb3);--line:light-dark(#d5ded9,#21402f);--pink:light-dark(#ffd6e0,#47202c);--code:light-dark(#f1f5f3,#0b2418);--key:light-dark(#00764b,#35d69a);--em:#00a86b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:54px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 'Schibsted Grotesk','Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 .band{padding:clamp(40px,5vw,72px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
 h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}h2{font-size:clamp(28px,4vw,38px);font-weight:800}h3{font-size:20px;font-weight:700;margin:36px 0 8px}
@@ -29,7 +29,7 @@ table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}th,td{t
 .cp{margin:14px 0}.cp>div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:700}
 .cp button{border:0;background:none;color:var(--key);padding:0 6px;font-size:14px;font-weight:700}.pink .cp button{color:inherit;text-decoration:underline}
 @media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ': ';color:var(--soft);font-size:14px}.pink .stack tr{border-color:light-dark(#e9a9ba,#74394a)}.pink .stack td::before{color:inherit!important}}
+@media(max-width:600px){pre{white-space:pre-wrap}.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ': ';color:var(--soft);font-size:14px}.pink .stack tr{border-color:light-dark(#e9a9ba,#74394a)}.pink .stack td::before{color:inherit!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:center;margin:20px 0}figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:12px}figcaption{font-size:14px;margin-top:8px}@media(max-width:720px){.demo{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -50,7 +50,7 @@ header{background:var(--em);color:#04140d}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 nav{background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
 nav div{max-width:1080px;margin:auto;display:flex;gap:22px;overflow-x:auto}nav a{flex:none;padding:12px 0;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
-@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+nav{position:sticky;top:0;z-index:5}nav div{scrollbar-width:none}nav div::-webkit-scrollbar{display:none}nav a{border-bottom:4px solid transparent}nav a[aria-current]{border-color:var(--em);color:var(--key)}
 </style>
 <header class="band"><div class="in hero">
 <div>
@@ -67,7 +67,7 @@ nav div{max-width:1080px;margin:auto;display:flex;gap:22px;overflow-x:auto}nav a
 </div></header>
 
 <nav aria-label="목차"><div>
-<a href="#start">설치와 시작</a><a href="#terms">용어</a><a href="#basic">기본 사용법</a><a href="#prompt">프롬프트</a><a href="#modes">모드</a><a href="#memory">메모리</a><a href="#skills">스킬</a><a href="#context">컨텍스트</a><a href="#more">응용</a><a href="#practice">실습</a><a href="#help">문제 해결</a>
+<a href="#start">설치와 시작</a><a href="#terms">용어</a><a href="#basic">기본 사용법</a><a href="#prompt">프롬프트</a><a href="#modes">모드</a><a href="#memory">메모리</a><a href="#skills">스킬</a><a href="#context">컨텍스트</a><a href="#mcp">MCP</a><a href="#more">응용</a><a href="#practice">실습</a><a href="#help">문제 해결</a>
 </div></nav>
 
 <section class="band" id="start"><div class="in">
@@ -278,6 +278,21 @@ claude</code></pre></div>
 <li><b>순서가 있는 긴 절차는 스킬로.</b> 특정 폴더에만 필요한 규칙은 <code>.claude/rules/</code>로 나눕니다.</li>
 </ul>
 
+<h3>추천 규칙: 프로젝트마다 README 만들고 계속 업데이트하기</h3>
+<p><code>README.md</code>는 프로젝트의 첫 안내문입니다. GitHub 저장소 첫 화면에 보이고, 나중에 다시 열었을 때 나에게도 도움이 됩니다. 아래 규칙을 <code>~/.claude/CLAUDE.md</code>에 넣으면 내 컴퓨터의 모든 프로젝트에 적용됩니다.</p>
+<div class="cp" data-t="~/.claude/CLAUDE.md에 추가"><pre><code># README 관리
+- 프로젝트에 README.md가 없으면 만든다
+- README에는 소개, 주요 기능, 실행 방법, 폴더 구조, 변경 내역을 쓴다
+- 프로젝트를 수정하면 같은 작업 안에서 README도 항상 업데이트한다
+- 변경 내역에는 날짜와 바뀐 내용을 한 줄로 추가한다
+- 실제 코드와 다른 내용은 고치고, 확인하지 않은 내용은 쓰지 않는다
+- API 키, 비밀번호, 개인정보는 README에 쓰지 않는다
+- 작업을 마칠 때 README에서 무엇을 바꿨는지 알려준다</code></pre></div>
+<p>파일을 직접 열지 않아도 됩니다. <code>/memory</code>에서 사용자 메모리를 골라 붙여넣거나, 클로드에게 이렇게 부탁하세요.</p>
+<div class="cp" data-t="클로드에게 부탁하기"><pre><code>~/.claude/CLAUDE.md에 다음 규칙을 추가해줘. 기존 내용은 지우지 마.
+"프로젝트마다 README.md를 만들고, 수정사항이 생기면 항상 README도 업데이트한다."</code></pre></div>
+<p>특정 프로젝트나 팀에만 적용하려면 그 프로젝트의 <code>./CLAUDE.md</code>에 넣습니다. 빠뜨렸을 때는 “이번 변경을 README에 반영해줘”라고 하면 됩니다.</p>
+
 <h3>자동 메모리와 <code>/memory</code></h3>
 <p>자동 메모리는 기본으로 켜져 있습니다. “앞으로 npm 말고 pnpm 써줘, 기억해”처럼 말하면 자동 메모리에 저장됩니다. 팀과 공유할 규칙이라면 “<b>CLAUDE.md에 추가해줘</b>”라고 분명히 말하세요.</p>
 <p><code>/memory</code>를 입력하면 메모리 파일을 열어 고치거나 지울 수 있고, 자동 메모리를 끌 수도 있습니다. 규칙이 안 지켜지는 것 같으면 <code>/context all</code>의 Memory files 목록에 파일이 있는지 확인하세요.</p>
@@ -355,7 +370,86 @@ disable-model-invocation: true
 <p><code>/effort</code>로 생각의 깊이를 정합니다. <code>low</code>는 간단한 수정, <code>medium</code>은 일상 작업, <code>high</code>는 꼼꼼함이 필요한 버그 수정에 맞습니다. 더 높은 단계는 사용량도 늘어납니다. 이번 질문 하나만 깊게 다루고 싶다면 문장에 <code>ultrathink</code>를 넣으세요.</p>
 </div></section>
 
-<section class="band" id="more" style="border-top:1px solid var(--line)"><div class="in">
+<section class="band pink" id="mcp"><div class="in">
+<h2>MCP: 클로드에게 외부 도구 쥐여주기</h2>
+<p>클로드 코드는 기본적으로 내 폴더의 파일과 터미널을 씁니다. MCP 서버를 연결하면 Notion 문서를 찾거나, 브라우저를 열어 클릭하거나, 데이터베이스를 조회하는 일까지 직접 합니다.</p>
+<table class="stack"><thead><tr><th>이럴 때</th><th>알맞은 방법</th></tr></thead><tbody>
+<tr><td>다른 서비스의 내용을 자꾸 복사해 붙여넣는다</td><td>MCP 연결</td></tr>
+<tr><td>이미 터미널 도구가 있다 (GitHub의 <code>gh</code> 등)</td><td>그 도구를 쓰게 하기. 대개 더 간단합니다.</td></tr>
+<tr><td>연결은 됐는데 매번 사용법을 설명한다</td><td>MCP와 스킬을 함께 쓰기</td></tr>
+</tbody></table>
+
+<h3>연결부터 사용까지 5단계</h3>
+<ol>
+<li><b>찾기.</b> <a href="https://claude.ai/directory">Anthropic 디렉터리</a>나 해당 서비스의 공식 문서에서 주소를 확인합니다.</li>
+<li><b>추가하기.</b> 클로드 안이 아니라 <b>터미널에서</b> <code>claude mcp add</code>를 실행합니다.</li>
+<li><b>확인하기.</b> <code>claude mcp list</code>에 <code>Connected</code>가 보이면 성공입니다.</li>
+<li><b>로그인하기.</b> <code>Needs authentication</code>이 나오면 클로드 안에서 <code>/mcp</code>를 열고 서버를 골라 <code>Authenticate</code>를 누릅니다.</li>
+<li><b>부탁하기.</b> 처음에는 “notion에서 찾아줘”처럼 서버 이름을 말하면 확실합니다.</li>
+</ol>
+
+<h3>처음 연결해 볼 만한 서버 3개</h3>
+<div class="cp" data-t="1. 공식 문서 검색: 로그인이 필요 없어 연습용으로 좋아요"><pre><code>claude mcp add --transport http claude-code-docs https://code.claude.com/docs/mcp</code></pre></div>
+<div class="cp" data-t="2. Playwright: 브라우저를 열어 화면 확인 (Node.js 18 이상 필요)"><pre><code>claude mcp add playwright -- npx -y @playwright/mcp@latest</code></pre></div>
+<div class="cp" data-t="3. Notion: 문서 찾고 정리하기 (추가한 뒤 /mcp에서 로그인)"><pre><code>claude mcp add --transport http notion https://mcp.notion.com/mcp</code></pre></div>
+<p>웹 주소로 연결하는 서버는 <code>--transport http</code>를, 내 컴퓨터에서 실행하는 서버는 <code>--</code> 뒤에 실행 명령을 씁니다.</p>
+
+<h3>잘 부탁하는 법</h3>
+<p><b>어느 도구로, 어떤 범위에서, 무엇까지</b> 할지 말하세요. 특히 읽기만 할지, 바꿔도 되는지를 분명히 합니다.</p>
+<table class="stack"><thead><tr><th>아쉬운 부탁</th><th>좋은 부탁</th></tr></thead><tbody>
+<tr><td>사이트 확인해줘</td><td>playwright로 localhost:3000을 열어줘. 휴대폰 크기에서 메뉴를 눌러보고, 안 되는 게 있으면 고친 뒤 다시 확인해줘.</td></tr>
+<tr><td>노션 정리해줘</td><td>notion에서 ‘회의록’ 페이지 중 이번 달 것만 읽고 할 일을 표로 정리해줘. 노션은 수정하지 마.</td></tr>
+<tr><td>훅 알려줘</td><td>claude-code-docs에서 Notification 훅을 찾아, 윈도우용 예시와 문서 링크를 함께 알려줘.</td></tr>
+</tbody></table>
+
+<h3>적용 범위 고르기</h3>
+<table class="stack"><thead><tr><th>옵션</th><th>누가, 어디서</th><th>추천 상황</th></tr></thead><tbody>
+<tr><td>없음 (<code>local</code>)</td><td>나만, 현재 프로젝트</td><td>처음 시험해 볼 때</td></tr>
+<tr><td><code>--scope user</code></td><td>나만, 모든 프로젝트</td><td>어디서나 쓰는 개인 도구</td></tr>
+<tr><td><code>--scope project</code></td><td>프로젝트를 받은 모두</td><td>팀이 함께 쓸 때. <code>.mcp.json</code>에 저장됩니다.</td></tr>
+</tbody></table>
+
+<h3>읽기는 편하게, 쓰기는 확인받게</h3>
+<p>자주 쓰는 안전한 서버는 허용하고, 내용을 바꿀 수 있는 서버는 물어보게 해두면 편합니다. 규칙 이름은 <code>mcp__서버이름__도구이름</code>이고 <code>*</code>는 모든 도구를 뜻합니다.</p>
+<div class="cp" data-t="settings.json의 permissions"><pre><code>{
+  "permissions": {
+    "allow": ["mcp__claude-code-docs__*"],
+    "ask": ["mcp__notion__*"]
+  }
+}</code></pre></div>
+
+<h3>API 키가 필요한 서버</h3>
+<p>팀과 공유하는 <code>.mcp.json</code>에는 키를 직접 쓰지 말고 환경 변수 이름만 적습니다. 실제 키는 각자 컴퓨터의 환경 변수로 설정합니다.</p>
+<div class="cp" data-t=".mcp.json 예시 (주소는 가상)"><pre><code>{
+  "mcpServers": {
+    "my-service": {
+      "type": "http",
+      "url": "https://api.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MY_SERVICE_KEY}"
+      }
+    }
+  }
+}</code></pre></div>
+
+<h3>오래 잘 쓰는 습관</h3>
+<ul>
+<li><b>필요한 것만 켜기.</b> 서버마다 도구 이름과 안내가 컨텍스트를 차지합니다. 안 쓰는 서버는 <code>/mcp</code>에서 끄고, 필요 없으면 <code>claude mcp remove 이름</code>으로 지웁니다.</li>
+<li><b>반복되면 스킬로.</b> “노션 회의록을 읽고 할 일을 표로 정리” 같은 절차는 스킬에 저장하면 매번 설명하지 않아도 됩니다.</li>
+<li><b>권한은 작게.</b> 데이터베이스는 읽기 전용 계정으로, 서비스는 필요한 페이지만 연결합니다.</li>
+</ul>
+<div class="note"><b>믿을 수 있는 서버만 연결하세요.</b> 웹페이지나 문서를 가져오는 서버는 그 안에 숨은 지시문이 클로드를 속이려 할 수 있습니다(프롬프트 인젝션). 갑자기 메일을 보내거나 파일을 지우려 하면 거절하고 이유를 물어보세요.</div>
+
+<h3>연결이 안 될 때</h3>
+<table class="stack"><thead><tr><th>증상</th><th>해결</th></tr></thead><tbody>
+<tr><td><code>Failed to connect</code></td><td><code>npx</code> 서버는 처음에 내려받느라 늦을 수 있으니 잠시 뒤 다시 확인합니다. 계속되면 <code>claude mcp get 이름</code>으로 주소와 명령을 봅니다.</td></tr>
+<tr><td><code>Needs authentication</code></td><td><code>/mcp</code>에서 로그인합니다.</td></tr>
+<tr><td>서버가 목록에 없다</td><td>다른 프로젝트 폴더에서 추가했을 수 있습니다. 지금 폴더에서 다시 추가하거나 <code>--scope user</code>를 씁니다.</td></tr>
+<tr><td><code>.mcp.json</code>을 고쳐도 그대로다</td><td>클로드를 끝내고 다시 시작합니다.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="more"><div class="in">
 <h2>응용: 필요해질 때 하나씩 더하기</h2>
 <p>처음부터 다 설정할 필요는 없습니다. 아래 신호가 보일 때 추가하세요.</p>
 <table class="stack"><thead><tr><th>이런 신호가 보이면</th><th>이것을 추가</th></tr></thead><tbody>
@@ -378,10 +472,7 @@ tools: Read, Glob, Grep
 파일 위치, 이유, 고치는 방법을 초보자도 이해할 한국어로 설명한다.</code></pre></div>
 <p>“code-reviewer 서브에이전트로 방금 바꾼 코드를 검토해줘”라고 부르면 됩니다.</p>
 <h3>MCP: 외부 도구 연결하기</h3>
-<p>Notion, 데이터베이스, 브라우저 같은 외부 도구를 클로드가 직접 쓰게 해줍니다. 아래는 로그인 없이 연습할 수 있는 공식 문서 검색 서버입니다. <b>클로드 안이 아니라 터미널에서</b> 실행하세요.</p>
-<div class="cp" data-t="추가하고 확인하기"><pre><code>claude mcp add --transport http claude-code-docs https://code.claude.com/docs/mcp
-claude mcp list</code></pre></div>
-<p>클로드 안에서는 <code>/mcp</code>로 상태를 보고 로그인합니다. 기본은 현재 프로젝트에서 나만 쓰는 설정이고, <code>--scope user</code>는 내 모든 프로젝트, <code>--scope project</code>는 팀 공유입니다. 믿을 수 있는 서버만 연결하고, API 키가 든 설정 파일은 GitHub에 올리지 마세요.</p>
+<p>연결 방법과 잘 쓰는 법은 <a href="#mcp">MCP 섹션</a>에서 자세히 다룹니다.</p>
 <h3>훅: 특정 순간에 반드시 실행되는 자동화</h3>
 <p>클로드의 판단과 상관없이 정해진 때에 실행됩니다. 아래는 클로드가 내 입력을 기다릴 때 맥 알림을 띄우는 예시입니다. 윈도우와 리눅스 명령은 <a href="https://code.claude.com/docs/en/hooks-guide">공식 훅 가이드</a>에 있습니다.</p>
 <div class="cp" data-t="macOS: ~/.claude/settings.json"><pre><code>{
@@ -439,7 +530,7 @@ claude mcp list</code></pre></div>
 <footer class="band" style="border-top:1px solid var(--line)"><div class="in">
 <h3 style="margin-top:0">참고 자료</h3>
 <p><a href="https://gymcoding.notion.site/Claude-Code-with-AI-24c6a10d310b8077b064eca98557a416">짐코딩, Claude Code 강의 with 커서AI</a>의 주제 구성을 참고하고, 세부 내용은 Claude Code 공식 문서로 확인해 새로 썼습니다.</p>
-<p>공식 문서: <a href="https://code.claude.com/docs/en/quickstart">빠른 시작</a>, <a href="https://code.claude.com/docs/en/permission-modes">권한 모드</a>, <a href="https://code.claude.com/docs/en/memory">메모리</a>, <a href="https://code.claude.com/docs/en/skills">스킬</a>, <a href="https://code.claude.com/docs/en/commands">명령어</a>, <a href="https://code.claude.com/docs/en/best-practices">모범 사례</a>, <a href="https://code.claude.com/docs/en/features-overview">확장 기능 비교</a></p>
+<p>공식 문서: <a href="https://code.claude.com/docs/en/quickstart">빠른 시작</a>, <a href="https://code.claude.com/docs/en/permission-modes">권한 모드</a>, <a href="https://code.claude.com/docs/en/memory">메모리</a>, <a href="https://code.claude.com/docs/en/skills">스킬</a>, <a href="https://code.claude.com/docs/en/commands">명령어</a>, <a href="https://code.claude.com/docs/en/mcp-quickstart">MCP</a>, <a href="https://code.claude.com/docs/en/best-practices">모범 사례</a>, <a href="https://code.claude.com/docs/en/features-overview">확장 기능 비교</a></p>
 <p>2026년 12월 23일 기준. 비공식 학습 자료이며, 기능은 업데이트로 바뀔 수 있습니다.</p>
 </div></footer>
 
@@ -456,6 +547,12 @@ let i=0;const $=id=>document.getElementById(id);
 const draw=()=>{const m=modes[i];$('mname').textContent=m[0];$('mdesc').textContent=m[1];
 $('acts').innerHTML=acts.map((a,k)=>`<li><span>${a}</span><b class="${m[2][k][1]}">${m[2][k][0]}</b></li>`).join('')};
 $('cyc').addEventListener('click',()=>{i=(i+1)%modes.length;draw()});draw();
+const bar=document.querySelector('nav div'),links=[...bar.querySelectorAll('a')],secs=links.map(a=>document.querySelector(a.hash));let now=-2;
+const mark=()=>{let k=-1;secs.forEach((x,j)=>{if(x.getBoundingClientRect().top<=120)k=j});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=secs.length-1;
+if(k===now)return;now=k;links.forEach((a,j)=>j===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+bar.scrollLeft=k<0?0:links[k].offsetLeft-bar.offsetLeft-bar.clientWidth/2+links[k].offsetWidth/2};
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
 document.querySelectorAll('.stack').forEach(t=>{const h=[...t.tHead.rows[0].cells].map(c=>c.textContent);
 for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,k)=>{if(h[k]&&h.length>2)c.dataset.l=h[k]})});
 document.querySelectorAll('.cp').forEach(d=>{const bar=document.createElement('div'),s=document.createElement('span'),b=document.createElement('button');
