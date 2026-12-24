@@ -126,9 +126,23 @@ claude</code></pre></div>
 <tr><td>스킬</td><td>자주 하는 일의 순서를 적어둔 레시피입니다. <a href="#skills">스킬 보기</a></td></tr>
 <tr><td>서브에이전트</td><td>따로 일하고 요약만 가져오는 조수입니다. <a href="#more">서브에이전트 보기</a></td></tr>
 <tr><td>훅</td><td>정해진 순간에 자동으로 실행되는 명령입니다. <a href="#more">훅 보기</a></td></tr>
-<tr><td>API</td><td>프로그램끼리 기능을 주고받는 창구입니다.</td></tr>
+<tr><td>API</td><td>프로그램이 다른 프로그램에게 일을 부탁하는 정해진 창구입니다. <a href="#api">API 자세히 보기</a></td></tr>
 <tr><td>API 키</td><td>그 창구를 쓰는 비밀 열쇠입니다. 비밀번호처럼 다루고 GitHub에 올리지 마세요.</td></tr>
 </tbody></table>
+<details id="api"><summary>API 자세히 알아보기</summary><div class="fold">
+<p>사람은 화면에서 버튼을 누르고, <b>프로그램은 API로 요청합니다.</b> 어떤 일을 어떤 방법으로 부탁할 수 있는지는 서비스마다 API 문서에 정해져 있습니다.</p>
+<figure class="pic"><img src="images/api.png" width="800" height="800" loading="lazy" alt="식당에서 손님이 메뉴판을 보고 주방에 주문해 음식을 받듯, 날씨 앱은 API로 날씨 서비스에 요청해 기온과 날씨를 받는다."><figcaption>API 문서는 메뉴판, 요청은 주문, 응답은 나온 음식입니다.</figcaption></figure>
+<p>지도, 결제, 소셜 로그인 같은 기능도 이런 방식으로 다른 서비스와 연결됩니다.</p>
+<p><b>API 키는 왜 필요한가요?</b> 누가 요청했는지 확인하는 비밀 열쇠입니다. 서비스는 키를 보고 사용을 허락하고, 사용량과 요금을 계산합니다. 키가 유출되면 다른 사람이 쓴 요금이 나에게 나올 수 있습니다.</p>
+<p><b>MCP와는 무엇이 다른가요?</b></p>
+<table class="stack"><thead><tr><th></th><th>API</th><th>MCP</th></tr></thead><tbody>
+<tr><td>누가 쓰나</td><td>주로 개발자가 만든 프로그램</td><td>클로드 같은 AI, MCP를 지원하는 앱</td></tr>
+<tr><td>사용 방법</td><td>서비스마다 다름</td><td>어느 서비스든 같은 형식</td></tr>
+<tr><td>둘의 관계</td><td>서비스가 직접 여는 창구</td><td>MCP 서버가 안에서 API를 대신 부르는 경우가 많음</td></tr>
+</tbody></table>
+<p><b>Claude API</b>는 내가 만든 앱이 Claude에게 “이 글을 요약해줘”라고 부탁하고 답을 받는 창구입니다. 클로드 구독과는 별도로, 쓴 만큼 요금이 나옵니다.</p>
+</div></details>
+
 <h3>함께 자주 나오는 개발 용어</h3>
 <table class="stack"><thead><tr><th>용어</th><th>쉽게 말하면</th></tr></thead><tbody>
 <tr><td>터미널</td><td>글자로 명령을 내려 컴퓨터를 조작하는 창입니다.</td></tr>
