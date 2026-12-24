@@ -399,7 +399,32 @@ paths:
 <tr><td><code>.claude/settings.local.json</code></td><td>이 프로젝트, 나만</td><td>아니요</td></tr>
 </tbody></table>
 <p>여러 파일의 규칙은 합쳐집니다. 한 곳에서라도 금지하면 다른 파일에서 허용해도 막힙니다.</p>
-<div class="note"><b>금지 규칙도 완벽한 자물쇠는 아닙니다.</b> <code>Read(.env)</code>를 금지해도 클로드가 실행한 스크립트가 그 파일을 읽을 수 있고, 명령을 다른 모양으로 쓰면 규칙에 안 걸릴 수 있습니다. 정말 중요한 키는 프로젝트 폴더에 두지 말고, 더 강하게 막으려면 <a href="https://code.claude.com/docs/en/sandboxing">샌드박스</a>를 함께 쓰세요.</div>
+<div class="note"><b>금지 규칙도 완벽한 자물쇠는 아닙니다.</b> <code>Read(.env)</code>를 금지해도 클로드가 실행한 스크립트가 그 파일을 읽을 수 있고, 명령을 다른 모양으로 쓰면 규칙에 안 걸릴 수 있습니다. 정말 중요한 키는 프로젝트 폴더에 두지 마세요. 터미널 명령까지 제한하려면 아래 <a href="#sandbox">샌드박스</a>를 켜고 읽기 금지도 따로 설정해야 합니다.</div>
+<details id="sandbox"><summary>샌드박스란? 터미널 명령에 울타리 치기</summary><div class="fold">
+<p>클로드가 실행하는 터미널 명령이 정해진 범위 밖을 건드리기 어렵게 만드는 기능입니다. 권한 규칙이 “실행해도 되나?”를 정한다면, 샌드박스는 “실행 중에 어디까지 건드리나?”를 제한합니다. <b>기본은 꺼져 있습니다.</b></p>
+<figure class="pic"><img src="images/sandbox.png" width="800" height="800" loading="lazy" alt="클로드를 켠 폴더 안에서는 파일을 고치고 테스트를 실행할 수 있다. 다른 폴더에 쓰기는 막히고, 허용하지 않은 사이트 연결은 물어볼 수 있으며, 다른 파일 읽기는 대부분 그대로 된다."><figcaption>샌드박스를 켰을 때의 기본 범위</figcaption></figure>
+<p><b>켜는 방법</b></p>
+<ol>
+<li>맥은 바로 쓸 수 있습니다. 리눅스와 WSL2에서는 <code>sudo apt-get install bubblewrap socat</code>을 먼저 실행합니다(Ubuntu, Debian 기준). 윈도우는 WSL2에서 써야 합니다.</li>
+<li>클로드에서 <code>/sandbox</code>를 입력합니다.</li>
+<li>처음에는 <b>Sandbox commands, with regular permissions</b>를 고릅니다. 평소처럼 확인을 받으면서 울타리만 더하는 방식입니다.</li>
+</ol>
+<p><b>비밀 파일은 따로 막아야 합니다.</b> 샌드박스만 켜서는 파일 읽기가 대부분 그대로 됩니다. 아래처럼 클로드의 읽기 도구와 터미널 명령을 함께 막으세요. 경로는 내 파일 위치로 바꿉니다.</p>
+<div class="cp" data-t="~/.claude/settings.json"><pre><code>{
+  "permissions": {
+    "deny": ["Read(~/my-app/.env)"]
+  },
+  "sandbox": {
+    "enabled": true,
+    "credentials": {
+      "files": [
+        { "path": "~/my-app/.env", "mode": "deny" }
+      ]
+    }
+  }
+}</code></pre></div>
+<p><b>완벽한 보안 장치는 아닙니다.</b> 실수를 줄이는 용도입니다. 막힌 명령을 클로드가 샌드박스 밖에서 다시 실행하자고 할 수 있고, 자동 모드에서는 묻지 않고 진행될 수도 있습니다. MCP 서버와 훅은 샌드박스 밖에서 실행됩니다. 믿기 어려운 코드는 컨테이너나 가상 머신에서 다루세요. 자세한 내용은 <a href="https://code.claude.com/docs/en/sandboxing">공식 샌드박스 문서</a>에 있습니다.</p>
+</div></details>
 
 <h3>어떤 규칙을 쓸지 고르기</h3>
 <table class="stack"><thead><tr><th>하고 싶은 것</th><th>쓸 곳</th></tr></thead><tbody>
@@ -830,7 +855,7 @@ v.addEventListener('play',label);v.addEventListener('pause',label);label();
 d.append(a,p);v.after(d);
 const see=new IntersectionObserver(e=>{e[e.length-1].isIntersecting?hold||go():v.pause()},{threshold:.35});see.observe(v)});
 const unfold=()=>{const d=location.hash&&$(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true};
-addEventListener('hashchange',unfold);document.addEventListener('click',e=>{const a=e.target.closest('a[href="#usage"]');if(a)$('usage').open=true});unfold();
+addEventListener('hashchange',unfold);document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),d=a&&$(a.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true});unfold();
 const toc=$('toc'),tb=$('tocb'),subs=[];
 const link=(h,t)=>{const a=document.createElement('a');a.href=h;a.textContent=t;return a};
 const top=document.createElement('ul'),up=document.createElement('li'),ur=document.createElement('div');ur.className='r';ur.append(link('#top','맨 위로'));up.append(ur);top.append(up);
