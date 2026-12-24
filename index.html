@@ -27,7 +27,7 @@ table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}th,td{t
 .pink table th,.pink table td{border-color:light-dark(#e9a9ba,#74394a)}.pink th{color:inherit}.pink a{color:inherit}
 .note{background:var(--pink);border-radius:8px;padding:14px 18px;margin:18px 0;max-width:none}.pink .note{background:light-dark(#fff,#2b1019)}
 .cp{margin:14px 0}.cp>div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:700}
-.cp button{border:0;background:none;color:var(--key);padding:0 6px;font-size:14px;font-weight:700}.pink .cp button{color:inherit;text-decoration:underline}
+.cp button{flex:none;white-space:nowrap;border:0;background:none;color:var(--key);padding:0 6px;font-size:14px;font-weight:700}.pink .cp button{color:inherit;text-decoration:underline}
 @media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){pre{white-space:pre-wrap}.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ': ';color:var(--soft);font-size:14px}.pink .stack tr{border-color:light-dark(#e9a9ba,#74394a)}.pink .stack td::before{color:inherit!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -400,6 +400,32 @@ paths:
 </tbody></table>
 <p>여러 파일의 규칙은 합쳐집니다. 한 곳에서라도 금지하면 다른 파일에서 허용해도 막힙니다.</p>
 <div class="note"><b>금지 규칙도 완벽한 자물쇠는 아닙니다.</b> <code>Read(.env)</code>를 금지해도 클로드가 실행한 스크립트가 그 파일을 읽을 수 있고, 명령을 다른 모양으로 쓰면 규칙에 안 걸릴 수 있습니다. 정말 중요한 키는 프로젝트 폴더에 두지 마세요. 터미널 명령까지 제한하려면 아래 <a href="#sandbox">샌드박스</a>를 켜고 읽기 금지도 따로 설정해야 합니다.</div>
+<details id="block"><summary>절대 하면 안 되는 동작 막기</summary><div class="fold">
+<p><code>CLAUDE.md</code>에 “하지 마”라고 적는 것은 부탁일 뿐입니다. 확실히 막으려면 권한 규칙의 <code>deny</code>부터 쓰고, 필요하면 다른 방법을 더하세요.</p>
+<figure class="pic"><img src="images/block.png" width="800" height="800" loading="lazy" alt="부탁은 CLAUDE.md, 금지는 권한 규칙 deny, 조건부 금지는 PreToolUse 훅, 클로드 바깥의 계정 권한과 브랜치 보호 순으로 막는 힘이 단단해진다."><figcaption>중요한 일일수록 여러 단계로 막습니다.</figcaption></figure>
+<table class="stack"><thead><tr><th>막고 싶은 것</th><th>쓸 방법</th></tr></thead><tbody>
+<tr><td>특정 파일 읽기, 폴더 수정, 명령 실행</td><td>권한 규칙의 <code>deny</code></td></tr>
+<tr><td>“금요일에는 배포 금지”처럼 조건이 있는 것</td><td><code>PreToolUse</code> <a href="https://code.claude.com/docs/en/hooks-guide">훅</a></td></tr>
+<tr><td>터미널 명령이 다른 폴더에 쓰는 것</td><td><a href="#sandbox">샌드박스</a></td></tr>
+<tr><td><code>main</code> 브랜치에 바로 푸시, 운영 데이터 삭제</td><td>GitHub 브랜치 보호, 읽기 전용 계정</td></tr>
+</tbody></table>
+<div class="cp" data-t="자주 쓰는 금지 목록: ~/.claude/settings.json"><pre><code>{
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Edit(reference/**)",
+      "Bash(rm -rf *)",
+      "Bash(git push --force *)",
+      "mcp__notion__*"
+    ]
+  }
+}</code></pre></div>
+<p>차례대로 비밀 파일 읽기, <code>reference</code> 폴더 수정, 강제 삭제, 강제 푸시, notion MCP 사용을 막습니다. 필요한 줄만 골라 쓰고, 이미 설정 파일이 있다면 <code>deny</code> 목록만 합치세요.</p>
+<ul>
+<li><b>명령은 적은 모양 그대로만 막힙니다.</b> 위 설정으로는 <code>git push origin main --force</code>처럼 순서를 바꾼 명령이 통과할 수 있습니다. 푸시 자체를 막으려면 <code>Bash(git push *)</code>로 넓게 적으세요.</li>
+<li><b>정말 중요한 것은 클로드 바깥에서도 막으세요.</b> 삭제 권한이 없는 계정을 쓰면 어떤 명령으로도 지울 수 없습니다.</li>
+</ul>
+</div></details>
 <details id="sandbox"><summary>샌드박스란? 터미널 명령에 울타리 치기</summary><div class="fold">
 <p>클로드가 실행하는 터미널 명령이 정해진 범위 밖을 건드리기 어렵게 만드는 기능입니다. 권한 규칙이 “실행해도 되나?”를 정한다면, 샌드박스는 “실행 중에 어디까지 건드리나?”를 제한합니다. <b>기본은 꺼져 있습니다.</b></p>
 <figure class="pic"><img src="images/sandbox.png" width="800" height="800" loading="lazy" alt="클로드를 켠 폴더 안에서는 파일을 고치고 테스트를 실행할 수 있다. 다른 폴더에 쓰기는 막히고, 허용하지 않은 사이트 연결은 물어볼 수 있으며, 다른 파일 읽기는 대부분 그대로 된다."><figcaption>샌드박스를 켰을 때의 기본 범위</figcaption></figure>
