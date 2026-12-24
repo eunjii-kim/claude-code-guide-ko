@@ -31,7 +31,7 @@ table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}th,td{t
 @media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){pre{white-space:pre-wrap}.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ': ';color:var(--soft);font-size:14px}.pink .stack tr{border-color:light-dark(#e9a9ba,#74394a)}.pink .stack td::before{color:inherit!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:center;margin:20px 0}figure{margin:0}.pic{max-width:520px;margin:18px 0}figure img,figure video{display:block;width:100%;height:auto;border-radius:12px}details{background:var(--code);border-radius:8px;margin:10px 0}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;padding:12px 18px;font-weight:700}summary::-webkit-details-marker{display:none}summary::after{content:'+';font-size:24px;line-height:1;flex:none}details[open]>summary::after{content:'−'}.fold{padding:0 18px 16px}.fold code{background:var(--bg)}.pink details{background:light-dark(#fff,#2b1019)}.pink .fold pre,.pink .fold code{background:var(--code)}.pink .fold pre code{background:none}.pl{position:relative;border-radius:12px;overflow:hidden;background:#04140d}.pl video{border-radius:0;cursor:pointer}.vc{display:flex;align-items:center;gap:2px;padding:4px 12px 4px 6px;color:#fff}.vc button,.big{display:grid;place-items:center;border:0;padding:0;color:#fff;background:none}.vc button{width:44px;height:44px;flex:none}.vc button:hover{background:#ffffff26}.vc svg{width:24px;height:24px;fill:currentColor}.vc input{flex:1;height:44px;margin:0 8px;accent-color:#ffd6e0;cursor:pointer}.vc span{flex:none;font-size:13px;font-variant-numeric:tabular-nums}.vc :focus-visible,.big:focus-visible{outline-color:#ffd6e0;outline-offset:-3px}.big{position:absolute;left:50%;top:calc(50% - 26px);transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#04140dcc}.big svg{width:40px;height:40px;fill:#fff}.big[hidden]{display:none}figcaption{font-size:14px;margin-top:8px}@media(max-width:720px){.demo{grid-template-columns:minmax(0,1fr)}}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:center;margin:20px 0}figure{margin:0}.pic{max-width:460px;margin:18px 0}figure img,figure video{display:block;width:100%;height:auto;border-radius:12px}details{background:var(--code);border-radius:8px;margin:10px 0}summary code{background:none;padding:0}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;padding:12px 18px;font-weight:700}summary::-webkit-details-marker{display:none}summary::after{content:'+';font-size:24px;line-height:1;flex:none}details[open]>summary::after{content:'−'}.fold{padding:0 18px 16px}.fold code{background:var(--bg)}.pink details{background:light-dark(#fff,#2b1019)}.pink .fold pre,.pink .fold code{background:var(--code)}.pink .fold pre code{background:none}.pl{position:relative;border-radius:12px;overflow:hidden;background:#04140d}.pl video{border-radius:0;cursor:pointer}.vc{display:flex;align-items:center;gap:2px;padding:4px 12px 4px 6px;color:#fff}.vc button,.big{display:grid;place-items:center;border:0;padding:0;color:#fff;background:none}.vc button{width:44px;height:44px;flex:none}.vc button:hover{background:#ffffff26}.vc svg{width:24px;height:24px;fill:currentColor}.vc input{flex:1;height:44px;margin:0 8px;accent-color:#ffd6e0;cursor:pointer}.vc span{flex:none;font-size:13px;font-variant-numeric:tabular-nums}.vc :focus-visible,.big:focus-visible{outline-color:#ffd6e0;outline-offset:-3px}.big{position:absolute;left:50%;top:calc(50% - 26px);transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#04140dcc}.big svg{width:40px;height:40px;fill:#fff}.big[hidden]{display:none}figcaption{font-size:14px;margin-top:8px}@media(max-width:720px){.demo{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -69,6 +69,18 @@ nav{position:sticky;top:0;z-index:5}nav div{scrollbar-width:none}nav div::-webki
 <nav aria-label="목차"><div>
 <a href="#start">설치와 시작</a><a href="#terms">용어</a><a href="#basic">기본 사용법</a><a href="#prompt">프롬프트</a><a href="#modes">모드</a><a href="#memory">메모리</a><a href="#rules">규칙</a><a href="#skills">스킬</a><a href="#context">컨텍스트</a><a href="#mcp">MCP</a><a href="#more">응용</a><a href="#practice">실습</a><a href="#help">문제 해결</a>
 </div></nav>
+
+<section class="band" id="path" style="padding-bottom:0"><div class="in">
+<h2>어디부터 읽을까요</h2>
+<p>한 번에 다 읽지 않아도 됩니다. 지금 단계에 맞는 부분만 보세요.</p>
+<table class="stack"><thead><tr><th>지금 나는</th><th>읽을 곳</th></tr></thead><tbody>
+<tr><td>처음 써본다</td><td><a href="#start">설치와 시작</a>, <a href="#basic">기본 사용법</a>, <a href="#prompt">프롬프트</a>, <a href="#modes">모드</a>를 읽고 <a href="#practice">실습</a>을 따라 합니다.</td></tr>
+<tr><td>며칠 써봤다</td><td><a href="#memory">메모리</a>, <a href="#context">컨텍스트</a>, <a href="#skills">스킬</a>로 반복해서 말하는 일을 줄입니다.</td></tr>
+<tr><td>더 활용하고 싶다</td><td><a href="#rules">규칙</a>, <a href="#mcp">MCP</a>, <a href="#more">응용</a>에서 필요한 것만 골라 봅니다.</td></tr>
+<tr><td>모르는 말이 나왔다</td><td><a href="#terms">용어</a>를 찾아봅니다.</td></tr>
+<tr><td>뭔가 안 된다</td><td><a href="#help">문제 해결</a>을 봅니다.</td></tr>
+</tbody></table>
+</div></section>
 
 <section class="band" id="start"><div class="in">
 <h2>설치하고 첫 대화까지</h2>
@@ -111,6 +123,9 @@ claude</code></pre></div>
 <tr><td>에이전트</td><td>답만 하지 않고 파일을 읽고, 명령을 실행하고, 결과를 보며 목표까지 스스로 진행하는 AI입니다. 클로드 코드가 그 예입니다.</td></tr>
 <tr><td>도구 사용</td><td>AI가 파일 읽기, 웹 검색, 명령 실행 같은 기능을 부르는 것입니다. 모드는 이 도구를 어디까지 허락할지 정합니다.</td></tr>
 <tr><td>MCP</td><td>AI와 외부 서비스를 잇는 공통 연결 규격입니다. 여러 기기에 쓰는 USB 단자와 비슷합니다.</td></tr>
+<tr><td>스킬</td><td>자주 하는 일의 순서를 적어둔 레시피입니다. <a href="#skills">스킬 보기</a></td></tr>
+<tr><td>서브에이전트</td><td>따로 일하고 요약만 가져오는 조수입니다. <a href="#more">서브에이전트 보기</a></td></tr>
+<tr><td>훅</td><td>정해진 순간에 자동으로 실행되는 명령입니다. <a href="#more">훅 보기</a></td></tr>
 <tr><td>API</td><td>프로그램끼리 기능을 주고받는 창구입니다.</td></tr>
 <tr><td>API 키</td><td>그 창구를 쓰는 비밀 열쇠입니다. 비밀번호처럼 다루고 GitHub에 올리지 마세요.</td></tr>
 </tbody></table>
@@ -339,12 +354,15 @@ paths:
 - 색상은 직접 쓰지 않고 CSS 변수를 사용한다
 - 휴대폰 화면을 먼저 만들고 큰 화면으로 넓힌다
 - 버튼 높이는 44px 이상으로 한다</code></pre></div>
+<details><summary><code>paths</code> 쓰는 법 예시 4가지</summary><div class="fold">
 <table class="stack"><thead><tr><th>이렇게 쓰면</th><th>적용되는 파일</th></tr></thead><tbody>
 <tr><td><code>"**/*.css"</code></td><td>모든 폴더의 CSS 파일</td></tr>
 <tr><td><code>"src/**/*"</code></td><td>src 폴더 아래 모든 파일</td></tr>
 <tr><td><code>"/*.md"</code></td><td>맨 위 폴더에 있는 마크다운 파일만</td></tr>
 <tr><td><code>"src/**/*.{ts,tsx}"</code></td><td>src 아래의 ts와 tsx 파일</td></tr>
 </tbody></table>
+</div></details>
+
 <p>따옴표로 감싸고, 맨 첫 줄을 <code>---</code>로 시작하세요. 이 부분의 형식이 틀리면 조건이 무시되어 항상 적용됩니다.</p>
 
 <h3>내 모든 프로젝트에 적용하기</h3>
@@ -377,11 +395,12 @@ paths:
     ]
   }
 }</code></pre></div>
-<div class="note"><b>금지, 확인, 허용 순으로 검사합니다.</b> 먼저 걸린 쪽이 이깁니다. <code>git *</code>를 금지하고 <code>git status</code>를 허용해도 <code>git status</code>는 막힙니다. 금지는 꼭 필요한 만큼만 좁게 쓰세요.</div>
+<div class="note"><b>금지, 확인, 허용 순으로 검사합니다.</b> 먼저 걸린 쪽이 이깁니다. <code>git *</code>를 금지하고 <code>git status</code>를 허용해도 <code>git status</code>는 막힙니다. 금지를 넓게 적을 때는 필요한 명령까지 막히지 않는지 확인하세요.</div>
 <figure class="pic"><img src="images/rules.png" width="800" height="800" loading="lazy" alt="행동을 금지, 확인, 허용 규칙 순으로 검사한다. 금지에 걸리면 실행하지 않고, 확인에 걸리면 물어보고, 허용에 걸리면 바로 실행하며, 어디에도 없으면 현재 모드에 따라 결정한다."><figcaption>먼저 “네”가 나온 곳에서 결정됩니다.</figcaption></figure>
 
 <h3>권한 규칙 문법 읽기</h3>
 <p>모양은 <code>도구이름(대상)</code>이고, <code>*</code>는 ‘아무거나’라는 뜻입니다.</p>
+<details><summary>규칙 예시 6가지와 뜻</summary><div class="fold">
 <table class="stack"><thead><tr><th>규칙</th><th>뜻</th></tr></thead><tbody>
 <tr><td><code>Bash(npm test)</code></td><td>정확히 이 명령만. 뒤에 다른 말이 붙으면 해당하지 않습니다.</td></tr>
 <tr><td><code>Bash(npm run *)</code></td><td><code>npm run</code>으로 시작하는 명령 모두</td></tr>
@@ -390,6 +409,8 @@ paths:
 <tr><td><code>WebFetch(domain:example.com)</code></td><td>이 사이트의 페이지 가져오기</td></tr>
 <tr><td><code>mcp__notion__*</code></td><td>notion 서버의 모든 도구</td></tr>
 </tbody></table>
+</div></details>
+
 <p>허용 규칙의 <code>*</code>는 뒤쪽에 두세요. <code>Bash(git *)</code>를 허용하면 푸시와 삭제까지 모두 허용됩니다. <code>Bash(git log *)</code>처럼 어떤 작업인지까지 적는 것이 안전합니다.</p>
 
 <h3>어느 설정 파일에 쓸까</h3>
@@ -399,6 +420,10 @@ paths:
 <tr><td><code>.claude/settings.local.json</code></td><td>이 프로젝트, 나만</td><td>아니요</td></tr>
 </tbody></table>
 <p>여러 파일의 규칙은 합쳐집니다. 한 곳에서라도 금지하면 다른 파일에서 허용해도 막힙니다.</p>
+<p><code>.claude</code>처럼 점으로 시작하는 폴더는 탐색기나 파인더에서 숨겨져 있을 수 있습니다. 직접 찾기 어렵다면 클로드에게 맡기세요.</p>
+<div class="cp" data-t="클로드에게 설정 추가 부탁하기"><pre><code>~/.claude/settings.json의 deny 목록에 "Read(.env)"를 추가해줘.
+파일이 없으면 만들고, 기존 설정은 지우지 마. 바꾸기 전에 먼저 보여줘.</code></pre></div>
+<h3>중요한 것은 더 단단하게 막기</h3>
 <div class="note"><b>금지 규칙도 완벽한 자물쇠는 아닙니다.</b> <code>Read(.env)</code>를 금지해도 클로드가 실행한 스크립트가 그 파일을 읽을 수 있고, 명령을 다른 모양으로 쓰면 규칙에 안 걸릴 수 있습니다. 정말 중요한 키는 프로젝트 폴더에 두지 마세요. 터미널 명령까지 제한하려면 아래 <a href="#sandbox">샌드박스</a>를 켜고 읽기 금지도 따로 설정해야 합니다.</div>
 <details id="block"><summary>절대 하면 안 되는 동작 막기</summary><div class="fold">
 <p><code>CLAUDE.md</code>에 “하지 마”라고 적는 것은 부탁일 뿐입니다. 확실히 막으려면 권한 규칙의 <code>deny</code>부터 쓰고, 필요하면 다른 방법을 더하세요.</p>
@@ -566,7 +591,7 @@ disable-model-invocation: true
 <details id="usage"><summary>사용량과 토큰의 차이</summary><div class="fold">
 <p><b>토큰</b>은 글의 양을 세는 단위이고, <b>사용량</b>은 지금까지 주고받으며 처리한 토큰을 바탕으로 계산됩니다. 새 질문을 보낼 때 앞의 대화도 함께 보내기 때문에, 사용량은 컨텍스트 크기보다 훨씬 빨리 늘어납니다.</p>
 <p>질문이 10토큰, 답변이 30토큰인 대화를 세 번 하면 이렇게 됩니다.</p>
-<figure style="max-width:520px;margin:14px 0"><img src="images/usage.png" width="800" height="800" loading="lazy" alt="질문 10토큰, 답변 30토큰인 대화를 세 번 한 막대그래프. 새 질문은 늘 10이지만 앞의 대화가 0, 40, 80으로 쌓여 보낸 양은 10, 50, 90이 되고, 지금까지 처리한 양은 40, 120, 240이 된다."><figcaption>분홍색이 매번 다시 보내는 앞의 대화입니다.</figcaption></figure>
+<figure class="pic"><img src="images/usage.png" width="800" height="800" loading="lazy" alt="질문 10토큰, 답변 30토큰인 대화를 세 번 한 막대그래프. 새 질문은 늘 10이지만 앞의 대화가 0, 40, 80으로 쌓여 보낸 양은 10, 50, 90이 되고, 지금까지 처리한 양은 40, 120, 240이 된다."><figcaption>분홍색이 매번 다시 보내는 앞의 대화입니다.</figcaption></figure>
 <table class="stack"><thead><tr><th>순서</th><th>보낸 양</th><th>받은 답</th><th>컨텍스트 크기</th><th>지금까지 처리한 양</th></tr></thead><tbody>
 <tr><td>첫 번째 질문</td><td>10</td><td>30</td><td>40</td><td>40</td></tr>
 <tr><td>두 번째 질문</td><td>50 (앞의 대화 40 + 새 질문 10)</td><td>30</td><td>80</td><td>120</td></tr>
@@ -666,6 +691,7 @@ disable-model-invocation: true
 
 <h3>API 키가 필요한 서버</h3>
 <p>팀과 공유하는 <code>.mcp.json</code>에는 키를 직접 쓰지 말고 환경 변수 이름만 적습니다. 실제 키는 각자 컴퓨터의 환경 변수로 설정합니다.</p>
+<details><summary><code>.mcp.json</code> 예시 보기</summary><div class="fold">
 <div class="cp" data-t=".mcp.json 예시 (주소는 가상)"><pre><code>{
   "mcpServers": {
     "my-service": {
@@ -677,6 +703,7 @@ disable-model-invocation: true
     }
   }
 }</code></pre></div>
+</div></details>
 
 <h3>MCP로 앱과 자동화 만들기</h3>
 <p>사내 MCP 서버가 있다면 클로드와 대화할 때뿐 아니라 앱이나 자동화 코드에서도 활용할 수 있습니다. 아래 제목을 누르면 내용이 펼쳐집니다.</p>
@@ -747,12 +774,12 @@ asyncio.run(main())</code></pre></div>
 <h2>응용: 필요해질 때 하나씩 더하기</h2>
 <p>처음부터 다 설정할 필요는 없습니다. 아래 신호가 보일 때 추가하세요.</p>
 <table class="stack"><thead><tr><th>이런 신호가 보이면</th><th>이것을 추가</th></tr></thead><tbody>
-<tr><td>같은 규칙을 두 번 틀린다</td><td>CLAUDE.md</td></tr>
-<tr><td>같은 절차를 계속 붙여넣는다</td><td>스킬</td></tr>
-<tr><td>조사 결과가 대화를 가득 채운다</td><td>서브에이전트</td></tr>
-<tr><td>다른 서비스 화면을 자꾸 복사해 온다</td><td>MCP</td></tr>
-<tr><td>매번 빠짐없이 실행돼야 한다</td><td>훅</td></tr>
-<tr><td>다른 프로젝트에도 같은 설정이 필요하다</td><td>플러그인</td></tr>
+<tr><td>같은 규칙을 두 번 틀린다</td><td><a href="#memory">CLAUDE.md</a></td></tr>
+<tr><td>같은 절차를 계속 붙여넣는다</td><td><a href="#skills">스킬</a></td></tr>
+<tr><td>조사 결과가 대화를 가득 채운다</td><td>서브에이전트 (아래 설명)</td></tr>
+<tr><td>다른 서비스 화면을 자꾸 복사해 온다</td><td><a href="#mcp">MCP</a></td></tr>
+<tr><td>매번 빠짐없이 실행돼야 한다</td><td>훅 (아래 설명)</td></tr>
+<tr><td>다른 프로젝트에도 같은 설정이 필요하다</td><td>플러그인 (아래 설명)</td></tr>
 </tbody></table>
 <h3>서브에이전트: 따로 일하고 요약만 가져오는 조수</h3>
 <p>별도의 책상에서 일하므로 내 대화가 어지러워지지 않습니다. 파일을 많이 읽는 조사나 코드 검토에 좋습니다. 기본 조수도 있어서 “서브에이전트로 조사해줘”라고만 해도 됩니다.</p>
@@ -778,8 +805,6 @@ tools: Read, Glob, Grep
 <tr><td>클로드가 알아서 쓰지 못하게 하기</td><td>SKILL.md에 <code>disable-model-invocation: true</code>. <code>/</code>로는 계속 쓸 수 있습니다</td><td>권한 규칙의 <code>deny</code>에 <code>Agent(이름)</code> 추가</td></tr>
 <tr><td>일하는 곳</td><td>기본은 내 대화 안</td><td>별도 공간. 요약만 돌아옵니다</td></tr>
 </tbody></table>
-<h3>MCP: 외부 도구 연결하기</h3>
-<p>연결 방법과 잘 쓰는 법은 <a href="#mcp">MCP 섹션</a>에서 자세히 다룹니다.</p>
 <h3>훅: 특정 순간에 반드시 실행되는 자동화</h3>
 <p>클로드의 판단과 상관없이 정해진 때에 실행됩니다.</p>
 <figure class="pic"><img src="images/hooks.png" width="800" height="800" loading="lazy" alt="클로드를 켤 때, 부탁을 보낼 때, 도구를 쓰기 직전과 직후, 입력을 기다릴 때, 답변을 마칠 때 훅을 실행할 수 있다."><figcaption>훅을 걸 수 있는 대표적인 순간 6가지</figcaption></figure>
@@ -821,8 +846,8 @@ tools: Read, Glob, Grep
 <section class="band" id="help"><div class="in">
 <h2>막혔을 때</h2>
 <table class="stack"><thead><tr><th>증상</th><th>해결</th></tr></thead><tbody>
-<tr><td>claude 명령을 찾을 수 없다</td><td>터미널을 새로 엽니다. 그래도 안 되면 설치 경로가 PATH에 없는 것이니 <a href="https://code.claude.com/docs/en/troubleshoot-install">설치 문제 해결</a>을 봅니다.</td></tr>
-<tr><td>irm을 인식하지 못한다</td><td>CMD가 열려 있습니다. PowerShell에서 다시 실행합니다.</td></tr>
+<tr><td><code>claude</code> 명령을 찾을 수 없다</td><td>터미널을 새로 엽니다. 그래도 안 되면 설치 경로가 PATH에 없는 것이니 <a href="https://code.claude.com/docs/en/troubleshoot-install">설치 문제 해결</a>을 봅니다.</td></tr>
+<tr><td><code>irm</code>을 인식하지 못한다</td><td>CMD가 열려 있습니다. PowerShell에서 다시 실행합니다.</td></tr>
 <tr><td>엉뚱한 방향으로 간다</td><td><kbd>Esc</kbd>로 멈추고 다시 설명하거나 <code>/rewind</code>로 되돌립니다.</td></tr>
 <tr><td>CLAUDE.md를 안 지킨다</td><td><code>/context all</code>로 읽혔는지 확인하고, 문장을 짧고 구체적으로 바꿉니다.</td></tr>
 <tr><td>스킬이 안 보인다</td><td>경로와 파일 이름(<code>SKILL.md</code>)을 확인하고 <code>/reload-skills</code>를 실행합니다. 맨 윗줄은 <code>---</code>여야 합니다.</td></tr>
@@ -840,7 +865,7 @@ tools: Read, Glob, Grep
 <h3 style="margin-top:0">참고 자료</h3>
 <p><a href="https://gymcoding.notion.site/Claude-Code-with-AI-24c6a10d310b8077b064eca98557a416">짐코딩, Claude Code 강의 with 커서AI</a>의 주제 구성을 참고하고, 세부 내용은 Claude Code 공식 문서로 확인해 새로 썼습니다.</p>
 <p>공식 문서: <a href="https://code.claude.com/docs/en/quickstart">빠른 시작</a>, <a href="https://code.claude.com/docs/en/permission-modes">권한 모드</a>, <a href="https://code.claude.com/docs/en/memory">메모리</a>, <a href="https://code.claude.com/docs/en/permissions">권한 규칙</a>, <a href="https://code.claude.com/docs/en/skills">스킬</a>, <a href="https://code.claude.com/docs/en/commands">명령어</a>, <a href="https://code.claude.com/docs/en/context-window">컨텍스트</a>, <a href="https://code.claude.com/docs/en/mcp-quickstart">MCP</a>, <a href="https://code.claude.com/docs/en/best-practices">모범 사례</a>, <a href="https://code.claude.com/docs/en/features-overview">확장 기능 비교</a></p>
-<p>2026년 12월 23일 기준. 비공식 학습 자료이며, 기능은 업데이트로 바뀔 수 있습니다.</p>
+<p>2026년 12월 24일 기준. 비공식 학습 자료이며, 기능은 업데이트로 바뀔 수 있습니다.</p>
 </div></footer>
 
 <style>
