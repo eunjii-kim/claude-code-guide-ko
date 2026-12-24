@@ -531,6 +531,20 @@ disable-model-invocation: true
 <tr><td>연결은 됐는데 매번 사용법을 설명한다</td><td>MCP와 스킬을 함께 쓰기</td></tr>
 </tbody></table>
 
+<h3>MCP는 이렇게 동작합니다</h3>
+<div class="demo">
+<figure><video src="images/mcp.mp4" poster="images/mcp-still.png" width="800" height="800" muted loop playsinline preload="metadata" aria-label="나, 클로드, MCP 서버, Notion이 차례로 이어진다. 클로드가 서버에서 도구 목록을 받고, 내 부탁에 맞는 검색 도구를 골라 허락을 받은 뒤, 서버를 통해 Notion에서 회의록을 가져와 할 일로 정리해 답한다."><img src="images/mcp.gif" width="800" height="800" alt="나, 클로드, MCP 서버, Notion이 차례로 이어진다. 클로드가 서버에서 도구 목록을 받고, 내 부탁에 맞는 검색 도구를 골라 허락을 받은 뒤, 서버를 통해 Notion에서 회의록을 가져와 할 일로 정리해 답한다."></video><figcaption>Notion에서 회의록을 찾아 정리하는 과정 (41초, 재구성 화면)</figcaption></figure>
+<div>
+<p>MCP 서버는 클로드와 외부 서비스 사이의 <b>통역사</b>입니다. 서비스마다 사용법이 달라도, 서버가 ‘검색’, ‘읽기’ 같은 <b>도구</b>로 바꿔서 알려줍니다.</p>
+<ul>
+<li><b>고르는 것은 클로드.</b> 부탁을 듣고 어떤 도구를 쓸지 판단합니다.</li>
+<li><b>요청하는 것은 서버.</b> 클로드가 서비스에 직접 접속하지 않습니다.</li>
+<li><b>허락하는 것은 나.</b> 물어볼지는 모드와 권한 규칙에 따라 달라집니다.</li>
+<li><b>결과는 컨텍스트로.</b> 가져온 내용만큼 자리를 차지하니, “이번 주 것만”처럼 범위를 좁히면 좋습니다.</li>
+</ul>
+</div>
+</div>
+
 <h3>연결부터 사용까지 5단계</h3>
 <ol>
 <li><b>찾기.</b> <a href="https://claude.ai/directory">Anthropic 디렉터리</a>나 해당 서비스의 공식 문서에서 주소를 확인합니다.</li>
